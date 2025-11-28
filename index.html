@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pertanyaan Cinta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+        #iyaBtn, #tidakBtn {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        #iyaBtn {
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <h1>Kamu sayang aku ga?</h1>
+
+    <button id="iyaBtn">Iya</button>
+    <button id="tidakBtn">Tidak</button>
+
+    <p id="pesan" style="font-size:24px; color:red; margin-top:40px;"></p>
+
+    <script>
+        const iyaBtn = document.getElementById("iyaBtn");
+        const tidakBtn = document.getElementById("tidakBtn");
+        const pesan = document.getElementById("pesan");
+
+        iyaBtn.addEventListener("mouseover", () => {
+            const randomX = Math.random() * window.innerWidth * 0.7;
+            const randomY = Math.random() * window.innerHeight * 0.7;
+            iyaBtn.style.left = randomX + "px";
+            iyaBtn.style.top = randomY + "px";
+        });
+
+        tidakBtn.addEventListener("click", () => {
+            pesan.textContent = "Oh kaya gitu kamu";
+        });
+    </script>
+</body>
+</html>
